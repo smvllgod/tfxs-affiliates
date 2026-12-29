@@ -8,7 +8,8 @@
 /old/*          /space          301!
 
 # Team pages
-/dashboard      /dashboard.html 200
+/dashboard      /team.html      200!
+/old-dashboard  /dashboard.html 200
 /reports        /reports.html   200
 /deals          /deals.html     200
 /assets         /assets.html    200

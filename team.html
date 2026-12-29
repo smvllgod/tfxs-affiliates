@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TFXS Partners | Team</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#F4F2EF">
+<link rel="icon" type="image/svg+xml" href="/img/icon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700;800;900&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css?v=0eed629">
+</head>
+<body class="app">
+<a class="skip" href="#main">Skip to the content</a>
+<header class="nav" id="nav">
+  <a class="nav-logo" href="/dashboard" aria-label="TFXS team, home"><img src="/img/logo.svg" alt="TFXS" width="112" height="46"><span>team</span></a>
+  <div class="nav-end">
+    <span class="tabs" id="tabs" hidden><a href="#business">Business</a><a href="#partners">Partners</a><a href="#payments">Payments</a><a href="#clients">Clients</a><a href="#tools">Settings</a></span>
+    <span class="who" id="who" hidden><i id="whoMark"></i><button type="button" id="logout">Log out</button></span>
+  </div>
+</header>
+<main id="main">
+<div id="viewSpace" hidden>
+  <header class="top team"><div class="now"><h1 class="slam" id="month"></h1><p class="huge" id="monthCash"></p><p class="cash-say" id="monthSay"></p></div><div class="plate" id="desk"></div></header>
+  <section class="todo" id="todo" hidden></section>
+  <section class="res" id="business">
+    <div class="bar"><h2 class="slam"><b>Business</b></h2><div class="pick" id="pPeriod" role="group" aria-label="Period"></div><label class="mini"><span class="sr">Brand</span><select id="pBrand"></select></label><label class="mini"><span class="sr">Broker</span><select id="pBroker"></select></label></div>
+    <div class="path" id="path"></div>
+    <p class="key" id="pathKey"><span><i></i>Went further</span><span><i class="stay"></i>Still at this step</span></p>
+    <dl class="facts" id="facts"></dl>
+    <div class="over"><div><h3 id="colTitle"></h3><div class="cols" id="cols"></div></div><div><h3 id="rowTitle"></h3><div class="pick by" id="pBy" role="group" aria-label="Split by"></div><ul class="rows" id="rows"></ul></div></div>
+    <details class="nums-tbl"><summary>See the numbers in a table</summary><div class="two" id="numTables"></div></details>
+  </section>
+  <section class="people" id="partners">
+    <div class="bar"><h2 class="slam"><b>Partners</b></h2><label class="find"><span class="sr">Search a partner</span><input id="pq" type="search" placeholder="Name, email or code" autocomplete="off"></label></div>
+    <div id="team"></div>
+  </section>
+  <section class="cash" id="payments"></section>
+  <section class="people" id="clients">
+    <div class="bar"><h2 class="slam"><b>Clients</b></h2><label class="find"><span class="sr">Search a client</span><input id="q" type="search" placeholder="Name, ID, partner or country" autocomplete="off"></label><button class="act" type="button" id="csv">Download the list</button></div>
+    <div id="list"></div>
+  </section>
+  <section class="res tools" id="tools"><div class="bar"><h2 class="slam"><b>Settings</b></h2></div><ul id="toolList"></ul></section>
+</div>
+<section class="load" id="viewLoad"><p class="px" id="loadSay">Loading<i></i><i></i><i></i></p></section>
+</main>
+<footer><img src="/img/logo-dark.svg" alt="TFXS, The Forex Skyline" width="150" height="62"><nav aria-label="Footer"><a href="/">Public page</a><a href="https://theforexskyline.com">TFXS</a><a href="https://docs.theforexskyline.com">Docs</a><a href="https://license.theforexskyline.com">Licenses</a></nav></footer>
+<dialog class="yes" id="yes" aria-labelledby="yesTitle"><h2 id="yesTitle"></h2><div id="yesText"></div><div class="yes-go"><button class="btn btn-s" type="button" id="yesOk"><span></span></button><button class="link" type="button" id="yesNo">Cancel</button></div></dialog>
+<dialog class="sheet" id="sheet" aria-labelledby="sheetTitle"></dialog>
+<div class="toast" id="toast" role="status"></div>
+<script src="/brand.js?v=0eed629"></script><script src="/base.js?v=0eed629"></script><script src="/team.js?v=0eed629"></script>
+</body>
+</html>

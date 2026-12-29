@@ -1,0 +1,71 @@
+/* 2027 look for the settings and report pages of the team. Colours, type and surfaces only: no page logic depends on this file. */
+:root{--k:#0A090B;--p:#F4F2EF;--o:#FF4D2E;--deep:#C22E10;--mute:#57534F;--line:rgba(10,9,11,.14)}
+html.light-theme,html.light-theme body{background:var(--p)!important;color:var(--k)!important;font-family:"Inter Tight","Inter",system-ui,sans-serif!important}
+html.light-theme body{background:radial-gradient(circle at 1px 1px,rgba(10,9,11,.1) 1px,transparent 1.4px) 0 0/44px 44px,var(--p)!important}
+.light-theme .halo-bg,.light-theme #theme-toggle-anchor{display:none!important}
+.light-theme input,.light-theme select,.light-theme textarea,.light-theme button{font-family:inherit}
+
+/* surfaces: white, one thin line, no blur and no glow */
+.light-theme .glass-panel{background:#fff!important;border:1px solid var(--line)!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+.light-theme nav.glass-panel{background:var(--p)!important;border-width:0 0 1px!important;border-radius:0!important}
+.light-theme [class*="shadow-[0_0"],.light-theme [class*="drop-shadow"]{box-shadow:none!important;filter:none!important}
+.light-theme .stat-card:hover,.light-theme .glass-hover:hover{transform:none!important;border-color:var(--k)!important}
+
+/* top bar */
+.light-theme nav.glass-panel #nav-logo-img,.light-theme nav.glass-panel a img{filter:none!important;border-radius:10px}
+.light-theme #nav-links{background:transparent!important;border-color:transparent!important}
+.light-theme #nav-links a{color:var(--mute)!important;background:transparent!important;font-size:14px!important;font-weight:600!important;box-shadow:none!important}
+.light-theme #nav-links a:hover{color:var(--k)!important;background:rgba(10,9,11,.06)!important}
+.light-theme #nav-links a[class*="text-brand-500"]{color:#fff!important;background:var(--k)!important}
+
+/* titles */
+.light-theme h1{font-weight:900!important;letter-spacing:-.035em!important;font-size:clamp(34px,4.4vw,58px)!important;line-height:1!important;color:var(--k)!important}
+.light-theme h2,.light-theme h3{letter-spacing:-.015em!important;color:var(--k)!important}
+
+/* text: readable sizes, dark enough greys, digits that line up */
+.light-theme [class*="text-[8px]"],.light-theme [class*="text-[9px]"]{font-size:11px!important}
+.light-theme [class*="text-[10px]"]{font-size:12px!important}
+.light-theme [class*="text-[11px]"]{font-size:12.5px!important}
+.light-theme .text-gray-300,.light-theme .text-gray-400,.light-theme .text-gray-500,.light-theme .text-gray-600,.light-theme .text-gray-700{color:var(--mute)!important}
+.light-theme .font-mono{font-family:"Inter Tight","Inter",system-ui,sans-serif!important;font-variant-numeric:tabular-nums}
+.light-theme .tracking-wider,.light-theme .tracking-widest{letter-spacing:.03em!important}
+.light-theme .text-green-400,.light-theme .text-green-500,.light-theme .text-emerald-400,.light-theme .text-emerald-500{color:#0E7A42!important}
+.light-theme .text-red-300,.light-theme .text-red-400,.light-theme .text-red-500{color:#BE2410!important}
+.light-theme .text-yellow-400,.light-theme .text-yellow-500,.light-theme .text-amber-400,.light-theme .text-amber-500,.light-theme .text-orange-400{color:#8A5200!important}
+.light-theme .text-brand-400,.light-theme .text-brand-500{color:var(--deep)!important}
+
+/* buttons, tabs, fields */
+.light-theme .btn-gradient{background:var(--o)!important;color:var(--k)!important;font-weight:700!important;box-shadow:none!important}
+.light-theme .btn-gradient *,.light-theme .btn-gradient.text-white,.light-theme .btn-gradient .text-white{color:var(--k)!important}
+.light-theme .btn-gradient::after{display:none!important}
+.light-theme .btn-gradient:hover{background:#ff6a4f!important}
+.light-theme .admin-tab{color:var(--mute)!important;font-size:13.5px!important;font-weight:600}
+.light-theme .admin-tab:hover{color:var(--k)!important}
+.light-theme .admin-tab.active{background:var(--k)!important;color:#fff!important;box-shadow:none!important}
+.light-theme .admin-tab.active *{color:#fff!important}
+.light-theme .form-input,.light-theme input[class*="form-input"],.light-theme select[class*="form-input"],.light-theme .custom-select button{background:#fff!important;border:1px solid rgba(10,9,11,.3)!important;color:var(--k)!important}
+.light-theme .form-input:focus,.light-theme :focus-visible{outline:3px solid var(--o)!important;outline-offset:2px;box-shadow:none!important}
+.light-theme .form-input::placeholder{color:#6f6a65!important}
+
+/* tables */
+.light-theme th{color:var(--mute)!important;font-weight:700!important}
+.light-theme td{border-color:rgba(10,9,11,.09)!important}
+.light-theme tbody tr:hover td{background:#faf8f6!important}
+.light-theme ::selection{background:var(--o);color:var(--k)}
+@media (prefers-reduced-motion:reduce){.light-theme *{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+/* one tab at a time when the team page opens it */
+.one-tab #overview{display:none}
+/* the two campaign pages carry their own nav links and mono labels */
+.light-theme nav.glass-panel .md\:flex.rounded-lg{background:transparent!important;border-color:transparent!important}
+.light-theme nav.glass-panel .md\:flex.rounded-lg a{background:transparent!important;color:var(--mute)!important;font-size:14px!important;font-weight:600!important}
+.light-theme nav.glass-panel .md\:flex.rounded-lg a:hover{color:var(--k)!important;background:rgba(10,9,11,.06)!important}
+.light-theme nav.glass-panel .md\:flex.rounded-lg a[class*="text-brand-500"]{color:#fff!important;background:var(--k)!important}
+.light-theme .halo-bg+*{position:relative}
+.light-theme select.bg-transparent,.light-theme input.bg-transparent{border:0!important;background:transparent!important}
+.light-theme .admin-tab{flex:none!important;width:auto!important;padding-left:10px!important;padding-right:10px!important}
+.light-theme main .grid>*{min-width:0}
+.light-theme .text-green-300,.light-theme .text-emerald-300,.light-theme .text-green-600{color:#0E7A42!important}
+.light-theme .text-blue-300,.light-theme .text-blue-400,.light-theme .text-blue-500,.light-theme .text-cyan-400,.light-theme .text-indigo-400{color:#1D4E9E!important}
+.light-theme .text-purple-300,.light-theme .text-purple-400,.light-theme .text-purple-500{color:#6B3FA0!important}
+.light-theme .text-yellow-300,.light-theme [class*="text-yellow-300"],.light-theme [class*="text-yellow-400"],.light-theme [class*="text-amber-3"],.light-theme [class*="text-orange-3"]{color:#8A5200!important}

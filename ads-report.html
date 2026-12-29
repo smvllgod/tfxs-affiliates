@@ -51,7 +51,7 @@
       tailwind.config = {
         theme: {
           extend: {
-            fontFamily: { sans: ['Inter','sans-serif'], mono: ['JetBrains Mono','monospace'] },
+            fontFamily: { sans: ['Inter Tight','Inter','sans-serif'], mono: ['JetBrains Mono','monospace'] },
             colors: { brand: BRAND._tailwindBrand() },
             animation: { 'fade-in-up':'fadeInUp 0.5s ease-out forwards', 'fade-in':'fadeIn 0.4s ease-out forwards' },
             keyframes: {
@@ -70,11 +70,11 @@
       .halo-bg {
         position:fixed; inset:0; pointer-events:none; z-index:0;
         background:
-          radial-gradient(ellipse 1100px 540px at 50% -10%, rgba(220,38,38,0.16), transparent 60%),
-          radial-gradient(ellipse 800px 400px at 0% 50%, rgba(220,38,38,0.08), transparent 60%);
+          radial-gradient(ellipse 1100px 540px at 50% -10%, rgba(255,77,46,0.16), transparent 60%),
+          radial-gradient(ellipse 800px 400px at 0% 50%, rgba(255,77,46,0.08), transparent 60%);
       }
       .light-theme .halo-bg { background:
-        radial-gradient(ellipse 1100px 540px at 50% -10%, rgba(220,38,38,0.06), transparent 60%); }
+        radial-gradient(ellipse 1100px 540px at 50% -10%, rgba(255,77,46,0.06), transparent 60%); }
 
       /* KPI cards — colored tint over the dark page (Tailwind toolbar
          button pattern: bg-{color}/10 + border-{color}/20).
@@ -238,7 +238,7 @@
       .period-btn:hover { color:white; }
       .light-theme .period-btn:hover { color:#18181b; }
       .period-btn.active { background:rgba(239,68,68,0.15); color:#ef4444; box-shadow:0 0 0 1px rgba(239,68,68,0.3); }
-      .light-theme .period-btn.active { background:rgba(220,38,38,0.1); }
+      .light-theme .period-btn.active { background:rgba(255,77,46,0.1); }
 
       /* Funnel stages */
       .funnel { display:grid; grid-template-columns:repeat(5,1fr); gap:.5rem; }
@@ -386,7 +386,7 @@
       }
       .light-theme .ads-date-preset { color:#52525b; border-color:rgba(0,0,0,0.1); }
       .light-theme .ads-date-preset:hover { color:#18181b; border-color:rgba(0,0,0,0.2); }
-      .light-theme .ads-date-preset.active { background:rgba(220,38,38,0.08); color:#dc2626; border-color:rgba(220,38,38,0.3); }
+      .light-theme .ads-date-preset.active { background:rgba(255,77,46,0.08); color:#dc2626; border-color:rgba(255,77,46,0.3); }
 
       /* ── Custom range calendar ─────────────────────────────────────────
          Self-contained: no CDN, no library. Replaces Flatpickr, whose CSS+JS
@@ -424,7 +424,7 @@
       }
       .rng-chip:hover { color: #fff; border-color: rgba(239,68,68,0.5); }
       .light-theme .rng-chip { color: #52525b; border-color: rgba(0,0,0,0.1); }
-      .light-theme .rng-chip:hover { color: #18181b; border-color: rgba(220,38,38,0.5); }
+      .light-theme .rng-chip:hover { color: #18181b; border-color: rgba(255,77,46,0.5); }
 
       /* Months */
       .rng-months { display: flex; gap: 1.1rem; }
@@ -471,7 +471,7 @@
       .rng-day.in-range {
         background: rgba(239,68,68,0.16); color: #fff; border-radius: 0;
       }
-      .light-theme .rng-day.in-range { background: rgba(220,38,38,0.1); color: #18181b; }
+      .light-theme .rng-day.in-range { background: rgba(255,77,46,0.1); color: #18181b; }
       .rng-day.is-start, .rng-day.is-end {
         background: #ef4444; color: #fff; box-shadow: none;
       }
@@ -520,6 +520,8 @@
       #forecast-section.is-historical { position:relative; }
     </style>
 
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700;800;900&family=Silkscreen:wght@400;700&display=swap">
+    <link rel="stylesheet" href="/css/team-2027.css?v=1">
 </head>
 <body class="antialiased font-sans min-h-screen relative overflow-x-hidden selection:bg-brand-500 selection:text-white pb-20">
 
@@ -531,7 +533,7 @@
       <div class="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-12 flex items-center justify-between gap-3 sm:gap-4">
         <div class="flex items-center gap-4 sm:gap-10">
           <a href="/dashboard" class="flex items-center gap-2 group cursor-pointer no-underline">
-            <img src="assets/logo.svg" alt="Logo" class="w-8 h-8 sm:w-10 sm:h-10 object-contain drop-shadow-[0_0_15px_rgba(220,38,38,0.5)]">
+            <img src="/img/icon.svg" alt="Logo" class="w-8 h-8 sm:w-10 sm:h-10 object-contain drop-shadow-[0_0_15px_rgba(255,77,46,0.5)]">
             <span class="hidden sm:inline text-lg sm:text-xl font-bold tracking-tight text-white group-hover:text-brand-500 transition-colors"><script>document.write(BRAND.name);</script><span class="opacity-50 font-light"> <script>document.write(BRAND.nameFull.replace(BRAND.name,'').trim());</script></span></span>
           </a>
           <div class="hidden md:flex items-center gap-1 bg-white/5 p-1 rounded-lg border border-white/5">

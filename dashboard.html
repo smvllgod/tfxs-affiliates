@@ -71,9 +71,9 @@
         }
         .glass-hover:hover {
             background: rgba(30, 30, 30, 0.8);
-            border-color: rgba(220, 38, 38, 0.35);
+            border-color: rgba(255,77,46, 0.35);
             transform: translateY(-3px) scale(1.01);
-            box-shadow: 0 12px 36px -10px rgba(220, 38, 38, 0.22), 0 0 0 1px rgba(220,38,38,0.12);
+            box-shadow: 0 12px 36px -10px rgba(255,77,46, 0.22), 0 0 0 1px rgba(255,77,46,0.12);
         }
 
         /* Skeleton Loader */
@@ -133,7 +133,7 @@
         }
 
         .primary-glow {
-            box-shadow: 0 0 20px rgba(220, 38, 38, 0.3);
+            box-shadow: 0 0 20px rgba(255,77,46, 0.3);
         }
 
         .btn-gradient {
@@ -158,7 +158,7 @@
         }
 
         .text-glow {
-            text-shadow: 0 0 20px rgba(220, 38, 38, 0.5);
+            text-shadow: 0 0 20px rgba(255,77,46, 0.5);
         }
         
         /* Custom Scrollbar */
@@ -209,7 +209,7 @@
             background: #dc2626 !important;
             border-color: #dc2626 !important;
             color: white !important;
-            box-shadow: 0 0 15px rgba(220, 38, 38, 0.4) !important;
+            box-shadow: 0 0 15px rgba(255,77,46, 0.4) !important;
         }
         .flatpickr-day.inRange {
             background: rgba(239, 68, 68, 0.1) !important;
@@ -258,6 +258,8 @@
             padding: 10px;
         }
     </style>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700;800;900&family=Silkscreen:wght@400;700&display=swap">
+    <link rel="stylesheet" href="/css/team-2027.css?v=1">
 </head>
 <body class="antialiased font-sans min-h-screen relative overflow-x-hidden selection:bg-brand-500 selection:text-white pb-20">
 <!-- Dropdown portals — outside all stacking contexts -->
@@ -275,7 +277,7 @@
         <div class="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-12 flex items-center justify-between gap-3 sm:gap-4 relative">
             <div class="flex items-center gap-4 sm:gap-10">
                 <a href="/dashboard" class="flex items-center gap-2 group cursor-pointer no-underline">
-                    <img src="assets/logo.svg" alt="Logo" class="w-8 h-8 sm:w-10 sm:h-10 object-contain drop-shadow-[0_0_15px_rgba(220,38,38,0.5)]">
+                    <img src="/img/icon.svg" alt="Logo" class="w-8 h-8 sm:w-10 sm:h-10 object-contain drop-shadow-[0_0_15px_rgba(255,77,46,0.5)]">
                     <span class="hidden sm:inline text-lg sm:text-xl font-bold tracking-tight text-white group-hover:text-brand-500 transition-colors"><script>document.write(BRAND.name);</script><span class="opacity-50 font-light"> <script>document.write(BRAND.nameFull.replace(BRAND.name,'').trim());</script></span></span>
                 </a>
 
@@ -326,7 +328,7 @@
 
     <!-- Connecting overlay — full-page, transparent, fixed at top -->
     <div id="connecting-overlay" class="fixed inset-0 z-[9998]" style="background:rgba(5,5,5,0.85); backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px);">
-        <div class="flex items-center justify-center gap-3 px-6 py-3 mt-[72px]" style="background:linear-gradient(90deg, transparent, rgba(220,38,38,0.06), transparent);">
+        <div class="flex items-center justify-center gap-3 px-6 py-3 mt-[72px]" style="background:linear-gradient(90deg, transparent, rgba(255,77,46,0.06), transparent);">
             <div class="relative w-5 h-5 flex-shrink-0">
                 <div class="absolute inset-0 rounded-full border-2 border-white/10"></div>
                 <div class="absolute inset-0 rounded-full border-2 border-t-red-500 animate-spin"></div>
@@ -3215,13 +3217,13 @@
                 // Atmosphere / Ocean
                 context.beginPath(); 
                 path({type: "Sphere"}); 
-                context.fillStyle = isLight ? "rgba(220,38,38,0.06)" : "rgba(0,0,0,0.3)"; 
+                context.fillStyle = isLight ? "rgba(255,77,46,0.06)" : "rgba(0,0,0,0.3)"; 
                 context.fill();
                 
                 // Graticule
                 context.beginPath(); 
                 path(d3.geoGraticule10()); 
-                context.strokeStyle = isLight ? "rgba(220,38,38,0.08)" : "rgba(220,38,38,0.1)"; 
+                context.strokeStyle = isLight ? "rgba(255,77,46,0.08)" : "rgba(255,77,46,0.1)"; 
                 context.stroke();
                 
                 // Land
@@ -3276,8 +3278,8 @@
                 
                 // Gradient Overlay
                 const gradient = context.createRadialGradient(width/2, height/2, height/2.2 - 20, width/2, height/2, height/2.2 + 40);
-                gradient.addColorStop(0, "rgba(220, 38, 38, 0)"); 
-                gradient.addColorStop(0.5, "rgba(220, 38, 38, 0.1)");
+                gradient.addColorStop(0, "rgba(255,77,46, 0)"); 
+                gradient.addColorStop(0.5, "rgba(255,77,46, 0.1)");
                 
                 context.beginPath(); 
                 path({type: "Sphere"}); 
@@ -3640,7 +3642,7 @@
         // ── Header background ──
         doc.setFillColor(10, 10, 10);
         doc.rect(0, 0, 210, 45, 'F');
-        doc.setFillColor(220, 38, 38);
+        doc.setFillColor(255,77,46);
         doc.rect(0, 43, 210, 2, 'F');
 
         // ── Company name ──
@@ -3726,7 +3728,7 @@
         doc.text('Total', 140, y);
         doc.setFontSize(14);
         doc.setFont('helvetica', 'bold');
-        doc.setTextColor(220, 38, 38);
+        doc.setTextColor(255,77,46);
         doc.text('$' + amount, 185, y, { align: 'right' });
 
         // ── Payment details ──
@@ -3751,7 +3753,7 @@
         doc.setFontSize(7);
         doc.setTextColor(180, 180, 180);
         doc.text('This invoice was generated automatically by ' + BRAND.nameFull + '. For questions, contact support.', 105, 275, { align: 'center' });
-        doc.setFillColor(220, 38, 38);
+        doc.setFillColor(255,77,46);
         doc.rect(0, 290, 210, 7, 'F');
 
         // Save

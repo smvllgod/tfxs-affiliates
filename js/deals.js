@@ -38,7 +38,7 @@ function copyBrokerLink(btn, link) {
 
   // Accent colors for brokers (cycles)
   const ACCENT_COLORS = [
-    { border: "border-brand-500/30", bg: "bg-brand-500/10", text: "text-brand-500", glow: "shadow-[0_0_15px_rgba(220,38,38,0.4)]" },
+    { border: "border-brand-500/30", bg: "bg-brand-500/10", text: "text-brand-500", glow: "shadow-[0_0_15px_rgba(255,77,46,0.4)]" },
     { border: "border-blue-500/30", bg: "bg-blue-500/10", text: "text-blue-400", glow: "shadow-[0_0_15px_rgba(37,99,235,0.4)]" },
     { border: "border-purple-500/30", bg: "bg-purple-500/10", text: "text-purple-400", glow: "shadow-[0_0_15px_rgba(147,51,234,0.4)]" },
     { border: "border-emerald-500/30", bg: "bg-emerald-500/10", text: "text-emerald-400", glow: "shadow-[0_0_15px_rgba(16,185,129,0.4)]" },

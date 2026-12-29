@@ -9,8 +9,10 @@ const clean = m => String(m || "").replace(/\s+[—–]\s+/g, ", ");
 const mix = (a, b, t) => a + (b - a) * t, hash = n => { const x = Math.sin(n * 127.1) * 43758.5453; return x - Math.floor(x); };
 const money = v => (v < 0 ? "-$" : "$") + Math.abs(v).toLocaleString("en-US", { minimumFractionDigits: v % 1 ? 2 : 0, maximumFractionDigits: 2 });
 const num = v => v.toLocaleString("en-US"), many = (n, one, more = one + "s") => `${num(n)} ${n === 1 ? one : more}`;
-const D = { timeZone: "UTC" }, fmt = (d, o) => new Date(d).toLocaleDateString("en-GB", { ...D, ...o });
-const day = d => d && !isNaN(new Date(d)) ? fmt(d, { day: "numeric", month: "short", year: "numeric" }) : "";
+/* some dates of the server carry no time zone: they are UTC */
+const at = d => typeof d === "string" && /T[\d:.]+$/.test(d) ? d + "Z" : d;
+const D = { timeZone: "UTC" }, fmt = (d, o) => new Date(at(d)).toLocaleDateString("en-GB", { ...D, ...o });
+const day = d => d && !isNaN(new Date(at(d))) ? fmt(d, { day: "numeric", month: "short", year: "numeric" }) : "";
 const help = text => `https://t.me/${BRAND.help.tg}?text=${encodeURIComponent(text)}`;
 const brokerName = b => BRAND.brokers[b] || b || "";
 
@@ -21,8 +23,8 @@ async function call(path, { method = "GET", body, token } = {}) {
   if (!d.ok) { d.code = d.error; d.error = clean(d.message || d.error) || "The server did not answer. Try again in a moment."; }
   return d;
 }
-let toastT;
-function toast(msg) { const t = $("#toast"); ($$("dialog[open]").pop() || document.body).append(t); t.textContent = msg; void t.offsetWidth; t.classList.add("live", "on"); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove("on"), 3000); }
+let toastT; const toastEl = $("#toast"); /* kept here: a window that is redrawn takes it off the page */
+function toast(msg) { const t = toastEl; ($$("dialog[open]").pop() || document.body).append(t); t.textContent = msg; void t.offsetWidth; t.classList.add("live", "on"); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove("on"), 3000); }
 async function copy(text, done = "Copied") { try { await navigator.clipboard.writeText(text); toast(done); return true; } catch { toast("Select the text and copy it"); return false; } }
 const say = (el, html, good) => { el.hidden = !html; el.innerHTML = html || ""; el.classList.toggle("good", !!good); if (html) el.scrollIntoView({ block: "nearest", behavior: CALM ? "auto" : "smooth" }); };
 
@@ -47,7 +49,7 @@ function people(events) {
   for (const e of events) {
     if (e.status === "rejected") continue; const id = String(e.user_id || "").trim(); if (!id) continue;
     const p = m.get(id) || { id, name: "", country: "", broker: "", dep$: 0, pay: [] }; m.set(id, p);
-    const t = Date.parse(e.occurred_at); if (isNaN(t)) continue;
+    const t = Date.parse(at(e.occurred_at)); if (isNaN(t)) continue;
     p.name ||= e.customer_name || ""; p.broker ||= e.broker || ""; if (country(p.country) === "Unknown") p.country = e.country || p.country;
     const first = k => { p[k] = p[k] ? Math.min(p[k], t) : t; };
     if (e.event_type === "registration") first("reg");
@@ -74,7 +76,7 @@ function period(key, first, now = Date.now()) {
 
 /* what each step counts: always the date the step happened */
 const STEPS = {
-  vis: { name: "Visits", title: "Visits from your link", none: "No visit" },
+  vis: { name: "Visits", title: "Visits from your link", none: "No visit", from: "from your link" },
   reg: { name: "Registered", title: "Registered clients", none: "No registration" },
   dep: { name: "Deposited", title: "Clients who made their first deposit", none: "No deposit" },
   qua: { name: "Qualified", title: "Qualified clients", none: "No qualified client" },
@@ -90,13 +92,13 @@ const hideTip = () => tip.classList.remove("on"); addEventListener("scroll", hid
 
 /* ───────── the path: one cube is one client ───────── */
 function path(el, ps, pr, sel, pick, cta = "") {
-  const at = k => ps.filter(p => inside(p[k], pr.from, pr.to)).sort((a, b) => b.step - a.step || a.since - b.since), L = { reg: at("reg"), dep: at("dep"), qua: at("qua") }, next = { reg: "dep", dep: "qua" };
+  const pick3 = k => ps.filter(p => inside(p[k], pr.from, pr.to)).sort((a, b) => b.step - a.step || a.since - b.since), L = { reg: pick3("reg"), dep: pick3("dep"), qua: pick3("qua") }, next = { reg: "dep", dep: "qua" };
   const max = Math.max(L.reg.length, L.dep.length, L.qua.length), per = Math.max(1, Math.ceil(max / 220)), size = max <= 9 ? 46 : max <= 24 ? 34 : max <= 60 ? 25 : max / per <= 130 ? 18 : 14, cash = count(ps, "ear", pr.from, pr.to), paid = ps.filter(p => p.pay.some(x => inside(x.t, pr.from, pr.to))).length;
   const rate = (n, of, w) => of && n <= of ? `${Math.round(n / of * 100)}% of ${w}` : "";
   const sub = { reg: per > 1 ? `One cube is ${per} clients` : "One cube is one client", dep: rate(L.dep.length, L.reg.length, "registered"), qua: rate(L.qua.length, L.dep.length, "deposited"), ear: paid ? `From ${many(paid, "client")}` : "" };
   const seen = ps.visits ? count(ps, "vis", pr.from, pr.to) : 0, sp = ps.visits ? pr.cols.map(c => count(ps, "vis", c.a, c.b)) : [], hi = Math.max(...sp, 1);
   el.style.setProperty("--s", size + "px");
-  el.innerHTML = (ps.visits ? `<div class="step visits${sel === "vis" ? " on" : ""}" data-k="vis"><button type="button" data-m="vis" aria-pressed="${sel === "vis"}"><b>${num(seen)}</b><span>${seen === 1 ? "Visit" : "Visits"} from your link</span><small>One person counts once a day. Counted since ${day(BRAND.since)}.</small></button><div class="spark" aria-hidden="true">${sp.map(v => `<i style="--v:${v / hi}"${v ? "" : ' class="nil"'}></i>`).join("")}</div></div>` : "") + ["reg", "dep", "qua", "ear"].map(k => {
+  el.innerHTML = (ps.visits ? `<div class="step visits${sel === "vis" ? " on" : ""}" data-k="vis"><button type="button" data-m="vis" aria-pressed="${sel === "vis"}"><b>${num(seen)}</b><span>${seen === 1 ? "Visit" : "Visits"} ${STEPS.vis.from}</span><small>One person counts once a day. Counted since ${day(BRAND.since)}.</small></button><div class="spark" aria-hidden="true">${sp.map(v => `<i style="--v:${v / hi}"${v ? "" : ' class="nil"'}></i>`).join("")}</div></div>` : "") + ["reg", "dep", "qua", "ear"].map(k => {
     const list = L[k], cubes = list ? list.filter((_, i) => i % per === 0).map((p, i) => `<i data-p="${esc(p.id)}"${next[k] && !p[next[k]] ? ' class="stay"' : ""} style="--d:${Math.min(i * 14, 900)}ms"></i>`).join("") : "";
     return `<div class="step${k === sel ? " on" : ""}${k === "ear" ? " gold" : ""}" data-k="${k}"><button type="button" data-m="${k}" aria-pressed="${k === sel}"><b>${k === "ear" ? money(cash) : num(list.length)}</b><span>${STEPS[k].name}</span><small>${sub[k]}</small></button>${list ? `<div class="pile" aria-hidden="true">${cubes}</div>` : stairs(ps, pr) + cta}</div>`;
   }).join("");
@@ -184,5 +186,5 @@ const watch = (r = document) => $$(".slam", r).forEach(s => seen.observe(s)); wa
 const nav = $("#nav"), bar = () => nav.classList.toggle("solid", scrollY > 30); addEventListener("scroll", bar, { passive: true }); bar();
 $$("dialog").forEach(d => { d.addEventListener("click", e => { if (e.target === d) d.close(); }); $$("[data-close]", d).forEach(b => b.onclick = () => d.close()); });
 document.addEventListener("click", e => { const c = e.target.closest("[data-copy]"); if (c) copy(c.dataset.copy, c.dataset.done); });
-window.KIT = { $, $$, CALM, esc, money, num, many, day, fmt, help, brokerName, call, toast, copy, say, country, countries, mark, people, PERIODS, period, STEPS, count, inside, path, columns, rows, sample, robot, watch, bar };
+window.KIT = { at, $, $$, CALM, esc, money, num, many, day, fmt, help, brokerName, call, toast, copy, say, country, countries, mark, people, PERIODS, period, STEPS, count, inside, path, columns, rows, sample, robot, watch, bar };
 })();

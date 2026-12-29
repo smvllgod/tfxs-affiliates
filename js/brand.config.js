@@ -23,7 +23,7 @@ const BRAND = {
   urls: {
     api:       "https://api.theforexskyline.com",
     frontend:  "https://affiliates.theforexskyline.com",
-    logo:      "assets/logo.svg",       // Relative to frontend root
+    logo:      "/img/icon.svg",       // Relative to frontend root
     icon192:   "assets/icon-192.png",
     icon512:   "assets/icon-512.png",
   },
@@ -31,30 +31,30 @@ const BRAND = {
   /* ── Colors ────────────────────────────────────────────────── */
   colors: {
     // Primary brand color ramp (Tailwind "brand" palette)
-    primary50:  "#fff1f2",
-    primary100: "#ffe4e6",
-    primary200: "#fecdd3",
-    primary300: "#fda4af",
-    primary400: "#fb7185",
-    primary500: "#ef4444",   // Main brand accent
-    primary600: "#dc2626",   // Buttons, CTAs
-    primary700: "#991b1b",   // Gradient end
-    primary800: "#7f1d1d",
-    primary900: "#450a0a",
-    neon:       "#ff3333",   // Glow / neon highlight
+    primary50:  "#fff4f1",
+    primary100: "#ffe5df",
+    primary200: "#ffc5b6",
+    primary300: "#ff9d86",
+    primary400: "#ff7557",
+    primary500: "#FF4D2E",   // Main brand accent
+    primary600: "#E03A1C",   // Buttons, CTAs
+    primary700: "#C22E10",   // Gradient end
+    primary800: "#8f220c",
+    primary900: "#4a1206",
+    neon:       "#FF4D2E",   // Glow / neon highlight
 
     // Dark theme backgrounds
     bgDark:     "#050505",
     bgPanel:    "#0A0A0A",
-    bgLight:    "#f5f5f7",
+    bgLight:    "#F4F2EF",
 
     // Halo / glow (used in gradients)
-    haloRgba:   "220,38,38",  // rgba triplet — usage: rgba(${haloRgba}, 0.14)
+    haloRgba:   "255,77,46",  // rgba triplet — usage: rgba(${haloRgba}, 0.14)
   },
 
   /* ── Fonts ─────────────────────────────────────────────────── */
   fonts: {
-    sans:  "'Inter', system-ui, sans-serif",
+    sans:  "'Inter Tight', 'Inter', system-ui, sans-serif",
     mono:  "'JetBrains Mono', monospace",
     googleImport: "https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&display=swap",
   },
@@ -70,7 +70,7 @@ const BRAND = {
     name:        "TFXS Affiliates Elite Dashboard",
     shortName:   "TFXS Affiliates",
     description: "TFXS Affiliate Marketing Platform — Track commissions, deals, and payouts.",
-    themeColor:  "#DC2626",
+    themeColor:  "#F4F2EF",
     bgColor:     "#0A0A0A",
   },
 
@@ -163,3 +163,7 @@ if (typeof window !== "undefined") {
     BRAND._injectCSS();
   }
 }
+
+/* 2027 look: these pages are light only, the old dark setting of a browser is ignored */
+try { localStorage.setItem(BRAND._lsKey("theme"), "light"); } catch (e) {}
+document.documentElement.classList.add("light-theme");

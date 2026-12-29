@@ -253,7 +253,7 @@ async function buildNotifications() {
         const item = document.createElement('div');
         item.className = 'flex gap-2.5 items-start py-2.5 px-2 -mx-2 border-b border-white/5 cursor-pointer hover:bg-white/5 rounded-lg transition-all';
         item.innerHTML = `
-            <div style="width:20px;height:20px;border-radius:50%;background:rgba(220,38,38,0.15);display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px;font-size:11px">📋</div>
+            <div style="width:20px;height:20px;border-radius:50%;background:rgba(255,77,46,0.15);display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px;font-size:11px">📋</div>
             <div class="flex-1 min-w-0">
                 <div class="flex justify-between items-center gap-2">
                     <span class="text-[11px] font-semibold text-white truncate">${esc(c.title || 'Contract')}</span>
@@ -487,9 +487,9 @@ document.addEventListener('DOMContentLoaded', () => {
             a.textContent = link.textContent;
             a.dataset.i18n = link.dataset.i18n || '';
             const isActive = link.classList.contains('text-brand-500');
-            a.style.cssText = `display:block;width:100%;padding:12px 20px;text-align:center;border-radius:0.5rem;font-size:0.85rem;font-weight:${isActive ? '600' : '500'};text-decoration:none;transition:background 0.15s;color:${isActive ? '#dc2626' : (isLight ? '#374151' : '#d1d5db')};background:${isActive ? (isLight ? 'rgba(220,38,38,0.08)' : 'rgba(255,255,255,0.1)') : 'transparent'};`;
+            a.style.cssText = `display:block;width:100%;padding:12px 20px;text-align:center;border-radius:0.5rem;font-size:0.85rem;font-weight:${isActive ? '600' : '500'};text-decoration:none;transition:background 0.15s;color:${isActive ? '#dc2626' : (isLight ? '#374151' : '#d1d5db')};background:${isActive ? (isLight ? 'rgba(255,77,46,0.08)' : 'rgba(255,255,255,0.1)') : 'transparent'};`;
             a.addEventListener('mouseenter', () => { a.style.background = isLight ? 'rgba(0,0,0,0.04)' : 'rgba(255,255,255,0.05)'; });
-            a.addEventListener('mouseleave', () => { a.style.background = isActive ? (isLight ? 'rgba(220,38,38,0.08)' : 'rgba(255,255,255,0.1)') : 'transparent'; });
+            a.addEventListener('mouseleave', () => { a.style.background = isActive ? (isLight ? 'rgba(255,77,46,0.08)' : 'rgba(255,255,255,0.1)') : 'transparent'; });
             menuPanel.appendChild(a);
         });
         

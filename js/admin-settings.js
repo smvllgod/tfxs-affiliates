@@ -3069,7 +3069,7 @@ async function rejectKyc(affiliateId) {
   // Hash-based tab routing (e.g. /admin-settings#kyc, #affiliates, #payouts)
   const hash = window.location.hash.replace("#", "");
   if (hash) {
-    const validTabs = ["affiliates", "deals", "conversions", "payouts", "kyc", "users", "audit", "notifications", "integrations", "analytics", "affiliate-stats"];
+    const validTabs = ["affiliates", "deals", "conversions", "payouts", "kyc", "users", "audit", "notifications", "integrations", "analytics", "affiliate-stats", "contracts"];
     if (validTabs.includes(hash)) {
       switchTab(hash);
       // If navigating to affiliates from notification, auto-filter pending

@@ -27,9 +27,9 @@ html { scrollbar-width: thin; scrollbar-color: rgba(255,255,255,0.08) transparen
   width: 100%;
   height: 100%;
   background:
-    radial-gradient(ellipse 140% 70% at 50% -5%, rgba(var(--brand-halo, 220,38,38),0.14) 0%, rgba(var(--brand-halo, 220,38,38),0.06) 35%, transparent 70%),
-    radial-gradient(ellipse 80% 50% at 50% 100%, rgba(var(--brand-halo, 220,38,38),0.06) 0%, transparent 60%),
-    radial-gradient(ellipse 60% 60% at 50% 50%, rgba(var(--brand-halo, 220,38,38),0.03) 0%, transparent 70%);
+    radial-gradient(ellipse 140% 70% at 50% -5%, rgba(var(--brand-halo, 255,77,46),0.14) 0%, rgba(var(--brand-halo, 255,77,46),0.06) 35%, transparent 70%),
+    radial-gradient(ellipse 80% 50% at 50% 100%, rgba(var(--brand-halo, 255,77,46),0.06) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 60% at 50% 50%, rgba(var(--brand-halo, 255,77,46),0.03) 0%, transparent 70%);
   z-index: 0;
   pointer-events: none;
 }
@@ -71,8 +71,8 @@ html { scrollbar-width: thin; scrollbar-color: rgba(255,255,255,0.08) transparen
 }
 .form-input::placeholder { color: rgba(161,161,170,0.5); }
 .form-input:focus {
-  border-color: rgba(var(--brand-halo, 220,38,38),0.5);
-  box-shadow: 0 0 0 3px rgba(var(--brand-halo, 220,38,38),0.1);
+  border-color: rgba(var(--brand-halo, 255,77,46),0.5);
+  box-shadow: 0 0 0 3px rgba(var(--brand-halo, 255,77,46),0.1);
 }
 .form-input:disabled {
   opacity: 0.4;
@@ -98,8 +98,8 @@ html { scrollbar-width: thin; scrollbar-color: rgba(255,255,255,0.08) transparen
 }
 .form-select:focus {
   outline: none;
-  border-color: rgba(var(--brand-halo, 220,38,38),0.5);
-  box-shadow: 0 0 0 3px rgba(var(--brand-halo, 220,38,38),0.1);
+  border-color: rgba(var(--brand-halo, 255,77,46),0.5);
+  box-shadow: 0 0 0 3px rgba(var(--brand-halo, 255,77,46),0.1);
 }
 
 /* ── Buttons ───────────────────────────────────────────────── */
@@ -125,7 +125,7 @@ html { scrollbar-width: thin; scrollbar-color: rgba(255,255,255,0.08) transparen
   color: #fff;
 }
 .btn-gradient:hover:not(:disabled) {
-  box-shadow: 0 8px 25px rgba(var(--brand-halo, 220,38,38),0.3);
+  box-shadow: 0 8px 25px rgba(var(--brand-halo, 255,77,46),0.3);
   transform: translateY(-1px);
 }
 .btn-ghost {
@@ -142,12 +142,12 @@ html { scrollbar-width: thin; scrollbar-color: rgba(255,255,255,0.08) transparen
   color: #fff;
 }
 .btn-danger {
-  background: rgba(var(--brand-halo, 220,38,38),0.15);
-  border: 1px solid rgba(var(--brand-halo, 220,38,38),0.3);
+  background: rgba(var(--brand-halo, 255,77,46),0.15);
+  border: 1px solid rgba(var(--brand-halo, 255,77,46),0.3);
   color: var(--brand-500, #ef4444);
 }
 .btn-danger:hover:not(:disabled) {
-  background: rgba(var(--brand-halo, 220,38,38),0.25);
+  background: rgba(var(--brand-halo, 255,77,46),0.25);
 }
 
 /* ── Badge / Tag chips ─────────────────────────────────────── */
@@ -212,8 +212,8 @@ html { scrollbar-width: thin; scrollbar-color: rgba(255,255,255,0.08) transparen
 .fade-in-up { animation: fadeInUp 0.4s ease both; }
 
 @keyframes pulse-glow {
-  0%, 100% { box-shadow: 0 0 4px rgba(var(--brand-halo, 220,38,38),0.3); }
-  50%      { box-shadow: 0 0 12px rgba(var(--brand-halo, 220,38,38),0.6); }
+  0%, 100% { box-shadow: 0 0 4px rgba(var(--brand-halo, 255,77,46),0.3); }
+  50%      { box-shadow: 0 0 12px rgba(var(--brand-halo, 255,77,46),0.6); }
 }
 .pulse-glow { animation: pulse-glow 2s infinite; }
 
@@ -240,8 +240,8 @@ html { scrollbar-width: thin; scrollbar-color: rgba(255,255,255,0.08) transparen
   font-size: 10px;
   font-weight: 600;
   font-family: ui-monospace, monospace;
-  background: rgba(var(--brand-halo, 220,38,38),0.12);
-  border: 1px solid rgba(var(--brand-halo, 220,38,38),0.25);
+  background: rgba(var(--brand-halo, 255,77,46),0.12);
+  border: 1px solid rgba(var(--brand-halo, 255,77,46),0.25);
   color: #f87171;
 }
 .afp-chip .remove-chip {
@@ -263,9 +263,9 @@ html { scrollbar-width: thin; scrollbar-color: rgba(255,255,255,0.08) transparen
 
 .light-theme .halo-bg {
   background:
-    radial-gradient(ellipse 140% 70% at 50% -5%, rgba(220,38,38,0.08) 0%, rgba(220,38,38,0.03) 35%, transparent 70%),
-    radial-gradient(ellipse 80% 50% at 50% 100%, rgba(220,38,38,0.03) 0%, transparent 60%),
-    radial-gradient(ellipse 60% 60% at 50% 50%, rgba(220,38,38,0.015) 0%, transparent 70%) !important;
+    radial-gradient(ellipse 140% 70% at 50% -5%, rgba(255,77,46,0.08) 0%, rgba(255,77,46,0.03) 35%, transparent 70%),
+    radial-gradient(ellipse 80% 50% at 50% 100%, rgba(255,77,46,0.03) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 60% at 50% 50%, rgba(255,77,46,0.015) 0%, transparent 70%) !important;
 }
 
 /* Glass panels */
@@ -295,7 +295,7 @@ html { scrollbar-width: thin; scrollbar-color: rgba(255,255,255,0.08) transparen
 .light-theme #nav-links a { color: #6b7280 !important; }
 .light-theme #nav-links a:hover { color: #111 !important; background: rgba(0,0,0,0.05) !important; }
 .light-theme #nav-links a.text-brand-500,
-.light-theme #nav-links a[class*="text-brand-500"] { color: #dc2626 !important; background: rgba(220,38,38,0.08) !important; }
+.light-theme #nav-links a[class*="text-brand-500"] { color: #dc2626 !important; background: rgba(255,77,46,0.08) !important; }
 
 /* Text colors — keep white text ONLY on solid colored backgrounds (buttons, badges, pills) */
 .light-theme .text-white { color: #1d1d1f !important; }
@@ -329,8 +329,8 @@ html { scrollbar-width: thin; scrollbar-color: rgba(255,255,255,0.08) transparen
   color: #1d1d1f !important;
 }
 .light-theme .form-input:focus {
-  border-color: rgba(220,38,38,0.5) !important;
-  box-shadow: 0 0 0 3px rgba(220,38,38,0.08) !important;
+  border-color: rgba(255,77,46,0.5) !important;
+  box-shadow: 0 0 0 3px rgba(255,77,46,0.08) !important;
 }
 
 /* Custom dropdowns in light mode */
@@ -363,7 +363,7 @@ html { scrollbar-width: thin; scrollbar-color: rgba(255,255,255,0.08) transparen
   background: rgba(0,0,0,0.05) !important;
 }
 .light-theme .custom-select-opt.font-medium {
-  background: rgba(220,38,38,0.06) !important;
+  background: rgba(255,77,46,0.06) !important;
   color: #dc2626 !important;
 }
 
@@ -414,10 +414,10 @@ html { scrollbar-width: thin; scrollbar-color: rgba(255,255,255,0.08) transparen
 }
 
 /* Selection */
-.light-theme ::selection { background: rgba(220,38,38,0.15); color: #1d1d1f; }
+.light-theme ::selection { background: rgba(255,77,46,0.15); color: #1d1d1f; }
 
 /* Avatar ring */
-.light-theme [class*="ring-brand-500"] { --tw-ring-color: rgba(220,38,38,0.15) !important; }
+.light-theme [class*="ring-brand-500"] { --tw-ring-color: rgba(255,77,46,0.15) !important; }
 
 /* Connecting overlay */
 .light-theme #connecting-overlay { background: rgba(245,245,247,0.9) !important; }
@@ -459,11 +459,11 @@ html { scrollbar-width: thin; scrollbar-color: rgba(255,255,255,0.08) transparen
 .light-theme .flatpickr-day.prevMonthDay,
 .light-theme .flatpickr-day.nextMonthDay { color: #d1d5db !important; }
 .light-theme .flatpickr-day:hover {
-  background: rgba(220,38,38,0.08) !important;
+  background: rgba(255,77,46,0.08) !important;
 }
 .light-theme .flatpickr-day.inRange {
-  background: rgba(220,38,38,0.06) !important;
-  box-shadow: -5px 0 0 rgba(220,38,38,0.06), 5px 0 0 rgba(220,38,38,0.06) !important;
+  background: rgba(255,77,46,0.06) !important;
+  box-shadow: -5px 0 0 rgba(255,77,46,0.06), 5px 0 0 rgba(255,77,46,0.06) !important;
 }
 .light-theme .flatpickr-weekday { color: #9ca3af !important; }
 .light-theme .flatpickr-next-month,
@@ -602,7 +602,7 @@ html { scrollbar-width: thin; scrollbar-color: rgba(255,255,255,0.08) transparen
 .light-theme .spinner { border-color: rgba(0,0,0,0.1) !important; border-top-color: #dc2626 !important; }
 
 /* AFP chip */
-.light-theme .afp-chip { background: rgba(220,38,38,0.08) !important; border-color: rgba(220,38,38,0.2) !important; }
+.light-theme .afp-chip { background: rgba(255,77,46,0.08) !important; border-color: rgba(255,77,46,0.2) !important; }
 
 /* Notification dropdown (dynamic JS — covered by #notification-dropdown above) */
 /* Notification dropdown text colors in light mode */
@@ -736,13 +736,13 @@ html { scrollbar-width: thin; scrollbar-color: rgba(255,255,255,0.08) transparen
 
 /* ── Admin Settings Page ────────────────────────────────── */
 .light-theme .admin-tab { color: #6b7280 !important; border-color: transparent !important; }
-.light-theme .admin-tab.active { color: #dc2626 !important; background: rgba(220,38,38,0.06) !important; border-color: rgba(220,38,38,0.15) !important; }
+.light-theme .admin-tab.active { color: #dc2626 !important; background: rgba(255,77,46,0.06) !important; border-color: rgba(255,77,46,0.15) !important; }
 .light-theme .admin-tab:hover:not(.active) { color: #374151 !important; background: rgba(0,0,0,0.03) !important; }
 .light-theme .stat-card { background: rgba(255,255,255,0.8) !important; border-color: rgba(0,0,0,0.08) !important; }
-.light-theme .stat-card:hover { border-color: rgba(220,38,38,0.2) !important; }
+.light-theme .stat-card:hover { border-color: rgba(255,77,46,0.2) !important; }
 .light-theme .modal-overlay { background: rgba(0,0,0,0.4) !important; }
 .light-theme .chart-range { background: rgba(0,0,0,0.03) !important; color: #6b7280 !important; }
-.light-theme .chart-range.active { background: rgba(220,38,38,0.08) !important; color: #dc2626 !important; }
+.light-theme .chart-range.active { background: rgba(255,77,46,0.08) !important; color: #dc2626 !important; }
 
 /* Deal tier cards in light mode */
 .light-theme [class*="bg-black/40"] { background: rgba(0,0,0,0.03) !important; }
@@ -775,7 +775,7 @@ html { scrollbar-width: thin; scrollbar-color: rgba(255,255,255,0.08) transparen
 }
 .light-theme .tab-btn:hover { color: #374151 !important; }
 .light-theme .tab-btn.active {
-  background: rgba(220,38,38,0.08) !important;
+  background: rgba(255,77,46,0.08) !important;
   color: #dc2626 !important;
   border-color: #dc2626 !important;
 }
@@ -795,29 +795,29 @@ html { scrollbar-width: thin; scrollbar-color: rgba(255,255,255,0.08) transparen
 
 /* ── Copy button hover in light mode ──────── */
 .light-theme #copy-link-btn {
-  border-color: rgba(220,38,38,0.25) !important;
+  border-color: rgba(255,77,46,0.25) !important;
   color: #dc2626 !important;
 }
 .light-theme #copy-link-btn:hover {
-  background: rgba(220,38,38,0.08) !important;
+  background: rgba(255,77,46,0.08) !important;
   color: #b91c1c !important;
-  border-color: rgba(220,38,38,0.35) !important;
+  border-color: rgba(255,77,46,0.35) !important;
 }
 
 /* ── Red buttons softer in light mode ──────── */
 .light-theme .btn-gradient {
   background: linear-gradient(135deg, #ef4444, #dc2626) !important;
-  box-shadow: 0 2px 8px rgba(220,38,38,0.15) !important;
+  box-shadow: 0 2px 8px rgba(255,77,46,0.15) !important;
   color: #fff !important;
 }
 .light-theme .btn-gradient:hover:not(:disabled) {
-  box-shadow: 0 4px 16px rgba(220,38,38,0.2) !important;
+  box-shadow: 0 4px 16px rgba(255,77,46,0.2) !important;
 }
 /* Disabled payout button light mode */
 .light-theme #request-payout-btn:disabled {
-  background: rgba(220,38,38,0.08) !important;
+  background: rgba(255,77,46,0.08) !important;
   color: #b91c1c !important;
-  border: 1px solid rgba(220,38,38,0.2) !important;
+  border: 1px solid rgba(255,77,46,0.2) !important;
   opacity: 0.7;
 }
 /* KYC warning in light mode */
@@ -830,14 +830,14 @@ html { scrollbar-width: thin; scrollbar-color: rgba(255,255,255,0.08) transparen
 }
 
 /* ── Commission tier cards glow in light mode ──────── */
-.light-theme [class*="bg-brand-500/10"] { background: rgba(220,38,38,0.08) !important; }
+.light-theme [class*="bg-brand-500/10"] { background: rgba(255,77,46,0.08) !important; }
 .light-theme [class*="bg-blue-500/10"] { background: rgba(37,99,235,0.08) !important; }
 .light-theme [class*="bg-purple-500/10"] { background: rgba(147,51,234,0.08) !important; }
 .light-theme [class*="bg-emerald-500/10"] { background: rgba(16,185,129,0.08) !important; }
 .light-theme [class*="bg-amber-500/10"] { background: rgba(245,158,11,0.08) !important; }
 .light-theme [class*="bg-cyan-500/10"] { background: rgba(6,182,212,0.08) !important; }
 
-.light-theme [class*="border-brand-500/30"] { border-color: rgba(220,38,38,0.35) !important; }
+.light-theme [class*="border-brand-500/30"] { border-color: rgba(255,77,46,0.35) !important; }
 .light-theme [class*="border-blue-500/30"] { border-color: rgba(37,99,235,0.35) !important; }
 .light-theme [class*="border-purple-500/30"] { border-color: rgba(147,51,234,0.35) !important; }
 .light-theme [class*="border-emerald-500/30"] { border-color: rgba(16,185,129,0.35) !important; }
@@ -845,7 +845,7 @@ html { scrollbar-width: thin; scrollbar-color: rgba(255,255,255,0.08) transparen
 .light-theme [class*="border-cyan-500/30"] { border-color: rgba(6,182,212,0.35) !important; }
 
 /* Elite tier cards — add subtle colored shadow glow in light mode */
-.light-theme [class*="border-brand-500/30"][class*="border"] { box-shadow: 0 0 12px rgba(220,38,38,0.12) !important; }
+.light-theme [class*="border-brand-500/30"][class*="border"] { box-shadow: 0 0 12px rgba(255,77,46,0.12) !important; }
 .light-theme [class*="border-blue-500/30"][class*="border"] { box-shadow: 0 0 12px rgba(37,99,235,0.12) !important; }
 .light-theme [class*="border-purple-500/30"][class*="border"] { box-shadow: 0 0 12px rgba(147,51,234,0.12) !important; }
 .light-theme [class*="border-emerald-500/30"][class*="border"] { box-shadow: 0 0 12px rgba(16,185,129,0.12) !important; }
@@ -860,7 +860,7 @@ html { scrollbar-width: thin; scrollbar-color: rgba(255,255,255,0.08) transparen
 }
 
 /* Commission tier glow — visible in light mode */
-.light-theme [class*="shadow-\\[0_0_15px_rgba(220"] { box-shadow: 0 0 15px rgba(220,38,38,0.25) !important; }
+.light-theme [class*="shadow-\\[0_0_15px_rgba(220"] { box-shadow: 0 0 15px rgba(255,77,46,0.25) !important; }
 .light-theme [class*="shadow-\\[0_0_15px_rgba(37"] { box-shadow: 0 0 15px rgba(37,99,235,0.25) !important; }
 .light-theme [class*="shadow-\\[0_0_15px_rgba(147"] { box-shadow: 0 0 15px rgba(147,51,234,0.25) !important; }
 .light-theme [class*="shadow-\\[0_0_15px_rgba(16"] { box-shadow: 0 0 15px rgba(16,185,129,0.25) !important; }
@@ -916,8 +916,8 @@ html { scrollbar-width: thin; scrollbar-color: rgba(255,255,255,0.08) transparen
 }
 .light-theme .payment-card.selected {
   border-color: #dc2626 !important;
-  background: rgba(220,38,38,0.05) !important;
-  box-shadow: 0 0 15px rgba(220,38,38,0.1);
+  background: rgba(255,77,46,0.05) !important;
+  box-shadow: 0 0 15px rgba(255,77,46,0.1);
 }
 .light-theme .payment-card-title {
   color: #1d1d1f;
