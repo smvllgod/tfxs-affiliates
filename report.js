@@ -20,13 +20,13 @@ function label(code, ch) {
 
 /* ───────── what the page looks at ───────── */
 const V = { ch: "all", code: null, when: "month", since: "", until: "", what: "joins", sort: "spend", q: "", type: "", shown: few };
-const WHEN = { month: "This month", last: "Last month", d90: "90 days", year: "This year", dates: "Dates" };
-function range(k, now = Date.now()) { const d = new Date(now), Y = d.getUTCFullYear(), M = d.getUTCMonth(), t = today(); return { month: [iso(Date.UTC(Y, M)), t], last: [iso(Date.UTC(Y, M - 1)), iso(Date.UTC(Y, M, 0))], d90: [iso(now - 89 * DAY), t], year: [iso(Date.UTC(Y, 0)), t] }[k]; }
+const WHEN = { month: "This month", last: "Last month", d90: "90 days", year: "This year", all: "All time", dates: "Dates" };
+function range(k, now = Date.now()) { const d = new Date(now), Y = d.getUTCFullYear(), M = d.getUTCMonth(), t = today(); return { month: [iso(Date.UTC(Y, M)), t], last: [iso(Date.UTC(Y, M - 1)), iso(Date.UTC(Y, M, 0))], d90: [iso(now - 89 * DAY), t], year: [iso(Date.UTC(Y, 0)), t], all: ["2020-01-01", t] }[k]; }
 /* the period just before, of the same length. A month is compared with the same days of the month before */
-function prior() { const a = utc(V.since), b = utc(V.until), d = new Date(a), Y = d.getUTCFullYear(), M = d.getUTCMonth(); if (V.when === "year") return null; if (V.when === "month") return [iso(Date.UTC(Y, M - 1)), iso(Math.min(Date.UTC(Y, M - 1, new Date(b).getUTCDate()), Date.UTC(Y, M, 0)))]; if (V.when === "last") return [iso(Date.UTC(Y, M - 1)), iso(Date.UTC(Y, M, 0))]; return [iso(a - (b - a) - DAY), iso(a - DAY)]; }
+function prior() { const a = utc(V.since), b = utc(V.until), d = new Date(a), Y = d.getUTCFullYear(), M = d.getUTCMonth(); if (V.when === "year" || V.when === "all") return null; if (V.when === "month") return [iso(Date.UTC(Y, M - 1)), iso(Math.min(Date.UTC(Y, M - 1, new Date(b).getUTCDate()), Date.UTC(Y, M, 0)))]; if (V.when === "last") return [iso(Date.UTC(Y, M - 1)), iso(Date.UTC(Y, M, 0))]; return [iso(a - (b - a) - DAY), iso(a - DAY)]; }
 /* days, weeks or months, whichever stays readable */
 function span() {
-  const a = utc(V.since), z = utc(V.until) + DAY, N = Math.round((z - a) / DAY), cols = [], s = (t, o) => fmt(t, o);
+  const z = utc(V.until) + DAY, a = V.when === "all" && D.days.length ? Math.min(...D.days.map(d => d.t)) : utc(V.since), N = Math.round((z - a) / DAY), cols = [], s = (t, o) => fmt(t, o);
   if (N <= 45) { const more = s(a, { month: "short" }) !== s(z - DAY, { month: "short" }); for (let t = a; t < z; t += DAY) cols.push({ a: t, b: t + DAY, l: s(t, { day: "numeric" }), y: more ? s(t, { month: "short" }) : "", t: s(t, { day: "numeric", month: "long" }) }); }
   else if (N <= 190) for (let t = a; t < z; t += 7 * DAY) cols.push({ a: t, b: Math.min(z, t + 7 * DAY), l: s(t, { day: "numeric", month: "short" }), t: `${s(t, { day: "numeric", month: "long" })} to ${s(Math.min(z, t + 7 * DAY) - DAY, { day: "numeric", month: "long" })}` });
   else for (let d = new Date(a), t = a; t < z;) { const e = Math.min(z, Date.UTC(d.getUTCFullYear(), d.getUTCMonth() + 1)); cols.push({ a: t, b: e, l: s(t, { month: "short" }), y: s(t, { year: "numeric" }), t: s(t, { month: "long", year: "numeric" }) }); t = e; d = new Date(t); }
@@ -67,7 +67,7 @@ document.addEventListener("visibilitychange", () => { if (!document.hidden && D 
 const pickOne = (el, name, list, now, go) => { el.innerHTML = list.map(([k, t]) => `<label><input type="radio" name="${name}" value="${k}"${k === now ? " checked" : ""}>${t}</label>`).join(""); el.onchange = e => go(e.target.value); };
 function filters() {
   pickOne($("#pWhen"), "when", Object.entries(WHEN), V.when, v => { V.when = v; $("#dates").hidden = v !== "dates"; if (v === "dates") { $("#dates [name=since]").focus(); return; } [V.since, V.until] = range(v); history.replaceState(null, "", address()); again(); });
-  const f = $("#dates"), [a, b] = [f.elements.since, f.elements.until]; a.max = b.max = today(); a.value = V.since; b.value = V.until; f.hidden = V.when !== "dates";
+  const f = $("#dates"), [a, b] = [f.elements.since, f.elements.until]; a.max = b.max = today(); a.value = V.when === "all" ? "" : V.since; b.value = V.until; f.hidden = V.when !== "dates";
   f.onsubmit = e => { e.preventDefault(); let [x, y] = [a.value, b.value]; if (!real(x) || !real(y)) return toast("Pick two dates"); if (x > y) [x, y] = [y, x]; if (y > today()) y = today(); if (x > y) x = y; a.value = V.since = x; b.value = V.until = y; history.replaceState(null, "", address()); again(); };
   $("#pSort").innerHTML = Object.entries(SORT).map(([k, x]) => `<option value="${k}">${x[0]}</option>`).join(""); $("#pSort").value = V.sort; $("#pSort").onchange = e => { V.sort = e.target.value; sources(); };
 }
@@ -128,7 +128,7 @@ function sources() {
 }
 $("#csv").onclick = () => {
   const c = v => { let s = String(v ?? ""); if (/^[=+@\t\r]|^-(?![\d.]+$)/.test(s)) s = "'" + s; return `"${s.replace(/"/g, '""')}"`; }, t = [["Source", "Name", "Channel", "Spent", "Cost per member", "Joined", "Still in", "Wrote", "Registered", "Deposited", "Qualified", "Revenue", "Revenue is an estimate", "Revenue minus spend"], ...sorted().map(r => [r.code, r.name, FROM[r.ch] || r.ch, r.spend, each(r) === null ? "" : cents(each(r)), r.joins, r.inn, r.dms, r.regs, r.ftds, r.qftds, r.rev, r.guess ? "yes" : "", cents(r.rev - r.spend)])].map(r => r.map(c).join(",")).join("\r\n");
-  const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob(["\ufeff" + t], { type: "text/csv" })); a.download = `${BRAND.store}-sources-${V.since}-to-${V.until}.csv`; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5e3);
+  const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob(["\ufeff" + t], { type: "text/csv" })); a.download = `${BRAND.store}-sources-${V.when === "all" ? "all-time" : V.since}-to-${V.until}.csv`; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5e3);
 };
 
 /* ───────── one source ───────── */
