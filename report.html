@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TFXS Partners | Ads</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#F4F2EF">
+<link rel="icon" type="image/svg+xml" href="/img/icon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700;800;900&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css?v=4fddbc3">
+</head>
+<body class="app">
+<a class="skip" href="#main">Skip to the content</a>
+<header class="nav" id="nav">
+  <a class="nav-logo" id="home" href="/dashboard" aria-label="TFXS team, home"><img src="/img/logo.svg" alt="TFXS" width="112" height="46"><span>team</span></a>
+  <div class="nav-end">
+    <span class="tabs" id="tabs" hidden><a href="/dashboard#business">Business</a><a href="/dashboard#partners">Partners</a><a href="/dashboard#payments">Payments</a><a href="/dashboard#clients">Clients</a><a href="/ads" aria-current="page">Ads</a><a href="/admin-settings">Settings</a></span>
+    <span class="who" id="who" hidden><i id="whoMark"></i><button type="button" id="logout">Log out</button></span>
+    <span class="guest" id="guest" hidden></span>
+  </div>
+</header>
+<main id="main">
+<div id="viewSpace" hidden>
+  <header class="top team rep">
+    <div class="rep-top"><a class="link up" id="up" href="#all" hidden>All sources</a><h1 class="slam" id="name"></h1>
+      <div class="ctl"><div class="pick" id="pFrom" role="group" aria-label="Where they come from"></div><div class="pick" id="pWhen" role="group" aria-label="Period"></div><form class="dates" id="dates" hidden><label><span class="sr">From</span><input type="date" name="since" required></label><label><span class="sr">To</span><input type="date" name="until" required></label><button class="link" type="submit">Show</button></form></div></div>
+    <div class="now"><p class="huge" id="cost"></p><p class="cash-say" id="costSay"></p></div><div class="plate" id="back"></div>
+  </header>
+  <section class="todo" id="look" hidden></section>
+  <section class="res" id="flow">
+    <div class="path five" id="steps"></div>
+    <p class="key" id="stepKey"><span><i></i>Still in the channel</span><span><i class="stay"></i>Left it</span></p>
+    <p class="fine note">Each step is counted on the day it happened. A client who deposits this month may have joined before.</p>
+    <dl class="facts" id="facts"></dl>
+    <div class="over"><div><h3 id="colTitle"></h3><div class="pick by" id="pWhat" role="group" aria-label="What the chart shows"></div><p class="fine" id="colNote" hidden>This chart also counts people who joined earlier and wrote now.</p><div class="cols" id="cols"></div></div><div><h3 id="rowTitle"></h3><ul class="rows" id="rows"></ul></div></div>
+    <details class="nums-tbl"><summary>See the numbers in a table</summary><div class="two" id="numTables"></div></details>
+  </section>
+  <section class="people" id="sources">
+    <div class="bar"><h2 class="slam"><b>Sources</b></h2><label class="mini"><span class="sr">Order</span><select id="pSort"></select></label><button class="act" type="button" id="csv">Download</button><button class="act" type="button" id="share">Share this page</button></div>
+    <div id="list"></div>
+  </section>
+  <div id="one" hidden></div>
+</div>
+<section class="load" id="viewLoad"><p class="px" id="loadSay">Loading<i></i><i></i><i></i></p></section>
+</main>
+<footer><img src="/img/logo-dark.svg" alt="TFXS, The Forex Skyline" width="150" height="62"><nav aria-label="Footer"><a href="/">Public page</a><a href="https://theforexskyline.com">TFXS</a><a href="https://docs.theforexskyline.com">Docs</a><a href="https://license.theforexskyline.com">Licenses</a></nav></footer>
+<dialog class="yes" id="yes" aria-labelledby="yesTitle"><h2 id="yesTitle"></h2><div id="yesText"></div><div class="yes-go"><button class="btn btn-s" type="button" id="yesOk"><span></span></button><button class="link" type="button" id="yesNo">Cancel</button></div></dialog>
+<dialog class="sheet" id="sheet" aria-labelledby="sheetTitle"></dialog>
+<div class="toast" id="toast" role="status"></div>
+<script src="/brand.js?v=4fddbc3"></script><script src="/base.js?v=4fddbc3"></script><script src="/report.js?v=4fddbc3"></script>
+</body>
+</html>

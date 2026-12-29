@@ -15,5 +15,9 @@
 /assets         /assets.html    200
 /admin-settings /control.html   200!
 /old-settings   /admin-settings.html 200
-/ads-report     /ads-report.html 200
-/ads            /ads-report.html 200
+/ads            /report.html    200!
+/ads-report     /report.html    200!
+/ads-report.html /report.html   200!
+/ads-source     /report.html    200!
+/ads-source.html /report.html   200!
+/old-ads        /ads-report.html 200

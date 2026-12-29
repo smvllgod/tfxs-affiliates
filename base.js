@@ -120,12 +120,13 @@ function stairs(ps, pr) {
 
 /* ───────── columns over time ───────── */
 const nice = v => { const p = 10 ** Math.floor(Math.log10(v)), n = v / p; return (n <= 1 ? 1 : n <= 2 ? 2 : n <= 2.5 ? 2.5 : n <= 5 ? 5 : 10) * p; };
-function columns(el, ps, pr, k) {
-  const S = STEPS[k], vals = pr.cols.map(c => count(ps, k, c.a, c.b)), show = v => S.cash ? money(v) : num(v), total = vals.reduce((a, b) => a + b, 0);
+const columns = (el, ps, pr, k) => bars(el, pr.cols.map(c => count(ps, k, c.a, c.b)), pr, STEPS[k]);
+function bars(el, vals, pr, S) {
+  const show = v => S.cash ? money(v) : num(v), total = vals.reduce((a, b) => a + b, 0);
   const draw = () => {
     const W = el.clientWidth, H = W < 560 ? 230 : 290; if (!W) return; el._w = W; const top = Math.max(...vals, 0);
     if (!total && !top) { el.innerHTML = `<p class="none">${S.none} in this period.</p>`; return; }
-    const max = Math.max(S.cash ? 100 : 4, top), step = Math.max(S.cash ? 25 : 1, nice(max / 4)), hi = Math.ceil(max / step) * step, low = Math.min(0, Math.floor(Math.min(...vals) / step) * step), l = S.cash ? (hi >= 10000 ? 52 : 58) : 34, b = pr.cols[0].y ? 46 : 28, t = 24, ph = H - b - t, y = v => t + (hi - v) / (hi - low) * ph, band = (W - l) / vals.length, bw = Math.min(24, Math.max(3, band - (band > 12 ? 6 : 2)));
+    const max = Math.max(S.cash ? 100 : 4, top), raw = nice(max / 4), step = Math.max(S.cash ? 25 : 1, S.cash || raw >= 10 ? raw : Math.ceil(raw)), hi = Math.ceil(max / step) * step, low = Math.min(0, Math.floor(Math.min(...vals) / step) * step), l = S.cash ? (hi >= 10000 ? 52 : 58) : 34, b = pr.cols[0].y ? 46 : 28, t = 24, ph = H - b - t, y = v => t + (hi - v) / (hi - low) * ph, band = (W - l) / vals.length, bw = Math.min(24, Math.max(3, band - (band > 12 ? 6 : 2)));
     const lw = Math.max(...pr.cols.map(c => c.l.length)) * 8.2 + 8, every = Math.ceil(lw / band), axis = v => S.cash && hi >= 10000 ? `$${v / 1000}K` : show(v); let g = "", best = vals.indexOf(top), lastY = "";
     for (let v = low; v <= hi + 1e-9; v += step) g += `<line x1="${l}" x2="${W}" y1="${y(v)}" y2="${y(v)}" class="${v === 0 ? "zero" : "rule"}"/><text x="${l - 10}" y="${y(v) + 5}" text-anchor="end">${axis(v)}</text>`;
     vals.forEach((v, i) => {
@@ -186,5 +187,5 @@ const watch = (r = document) => $$(".slam", r).forEach(s => seen.observe(s)); wa
 const nav = $("#nav"), bar = () => nav.classList.toggle("solid", scrollY > 30); addEventListener("scroll", bar, { passive: true }); bar();
 $$("dialog").forEach(d => { d.addEventListener("click", e => { if (e.target === d) d.close(); }); $$("[data-close]", d).forEach(b => b.onclick = () => d.close()); });
 document.addEventListener("click", e => { const c = e.target.closest("[data-copy]"); if (c) copy(c.dataset.copy, c.dataset.done); });
-window.KIT = { at, $, $$, CALM, esc, money, num, many, day, fmt, help, brokerName, call, toast, copy, say, country, countries, mark, people, PERIODS, period, STEPS, count, inside, path, columns, rows, sample, robot, watch, bar };
+window.KIT = { at, $, $$, CALM, esc, money, num, many, day, fmt, help, brokerName, call, toast, copy, say, country, countries, mark, people, PERIODS, period, STEPS, count, inside, path, columns, bars, showTip, hideTip, rows, sample, robot, watch, bar };
 })();
