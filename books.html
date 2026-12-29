@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TFXS Partners | Reports</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#F4F2EF">
+<link rel="icon" type="image/svg+xml" href="/img/icon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700;800;900&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css?v=f4723bb">
+</head>
+<body class="app">
+<a class="skip" href="#main">Skip to the content</a>
+<header class="nav" id="nav">
+  <a class="nav-logo" href="/dashboard" aria-label="TFXS team, home"><img src="/img/logo.svg" alt="TFXS" width="112" height="46"><span>team</span></a>
+  <div class="nav-end">
+    <span class="tabs" id="tabs" hidden><a href="/dashboard">Home</a><a href="/reports" aria-current="page">Reports</a><a href="/ads">Ads</a><a href="/deals">Links</a><a href="/admin-settings">Settings</a></span>
+    <span class="who" id="who" hidden><i id="whoMark"></i><button type="button" id="logout">Log out</button></span>
+  </div>
+</header>
+<main id="main">
+<div id="viewSpace" hidden>
+  <header class="top team rep">
+    <div class="rep-top"><h1 class="slam" id="name"></h1>
+      <div class="ctl"><div class="pick" id="pWhen" role="group" aria-label="Period"></div><form class="dates" id="dates" hidden><label><span class="sr">From</span><input type="date" name="since" required></label><label><span class="sr">To</span><input type="date" name="until" required></label><button class="link" type="submit">Show</button></form>
+      <div class="minis"><label class="mini"><span class="sr">Brand</span><select id="pBrand"></select></label><label class="mini"><span class="sr">Broker</span><select id="pBroker"></select></label><label class="mini"><span class="sr">Partner</span><select id="pWho"></select></label></div></div></div>
+    <div class="now"><p class="huge" id="rev"></p><p class="cash-say" id="revSay"></p></div><div class="plate sent" id="sent"></div>
+  </header>
+  <section class="res" id="year">
+    <div class="bar"><h2 class="slam"><b>Month by month</b></h2><p class="key"><span><i></i>For you</span><span><i class="gold"></i>For your partners</span></p></div>
+    <div class="months" id="months" role="group" aria-label="Pick a month"></div>
+    <dl class="facts" id="facts"></dl>
+    <div class="two halves"><div><h3>Revenue by partner</h3><ul class="rows" id="byWho"></ul></div><div><h3>Revenue by broker</h3><ul class="rows" id="byBroker"></ul></div></div>
+  </section>
+  <section class="people" id="lines">
+    <div class="bar"><h2 class="slam"><b>Every line</b></h2><button class="act" type="button" id="csv">Download</button><button class="act" type="button" id="print">Print or PDF</button></div>
+    <div class="ctl"><div class="pick" id="pTab" role="group" aria-label="What to list"></div><label class="mini"><span class="sr">Order</span><select id="pSort"></select></label><label class="find"><span class="sr">Search these lines</span><input id="q" type="search" placeholder="Name, ID, partner or broker" autocomplete="off"></label></div>
+    <p class="fine note" id="linesSay"></p>
+    <div id="list"></div>
+  </section>
+</div>
+<section class="load" id="viewLoad"><p class="px" id="loadSay">Loading<i></i><i></i><i></i></p></section>
+</main>
+<footer><img src="/img/logo-dark.svg" alt="TFXS, The Forex Skyline" width="150" height="62"><nav aria-label="Footer"><a href="/">Public page</a><a href="https://theforexskyline.com">TFXS</a><a href="https://docs.theforexskyline.com">Docs</a><a href="https://license.theforexskyline.com">Licenses</a></nav></footer>
+<div class="toast" id="toast" role="status"></div>
+<script src="/brand.js?v=f4723bb"></script><script src="/base.js?v=f4723bb"></script><script src="/fields.js?v=f4723bb"></script><script src="/books.js?v=f4723bb"></script>
+<div id="paper" aria-hidden="true"></div>
+</body>
+</html>

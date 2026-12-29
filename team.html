@@ -9,20 +9,20 @@
 <link rel="icon" type="image/svg+xml" href="/img/icon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700;800;900&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/style.css?v=f0dd293">
+<link rel="stylesheet" href="/style.css?v=f4723bb">
 </head>
 <body class="app">
 <a class="skip" href="#main">Skip to the content</a>
 <header class="nav" id="nav">
   <a class="nav-logo" href="/dashboard" aria-label="TFXS team, home"><img src="/img/logo.svg" alt="TFXS" width="112" height="46"><span>team</span></a>
   <div class="nav-end">
-    <span class="tabs" id="tabs" hidden><a href="#business">Business</a><a href="#partners">Partners</a><a href="#payments">Payments</a><a href="#clients">Clients</a><a href="/ads">Ads</a><a href="#tools">Settings</a></span>
+    <span class="tabs" id="tabs" hidden><a href="/dashboard" aria-current="page">Home</a><a href="/reports">Reports</a><a href="/ads">Ads</a><a href="/deals">Links</a><a href="/admin-settings">Settings</a></span>
     <span class="who" id="who" hidden><i id="whoMark"></i><button type="button" id="logout">Log out</button></span>
   </div>
 </header>
 <main id="main">
 <div id="viewSpace" hidden>
-  <header class="top team"><div class="now"><h1 class="slam" id="month"></h1><p class="huge" id="monthCash"></p><p class="cash-say" id="monthSay"></p></div><div class="plate" id="desk"></div></header>
+  <header class="top team"><div class="now"><h1 class="slam" id="month"></h1><p class="huge" id="monthCash"></p><p class="cash-say" id="monthSay"></p><nav class="jump" aria-label="On this page"><a href="#business">Business</a><a href="#partners">Partners</a><a href="#payments">Payments</a><a href="#clients">Clients</a></nav></div><div class="plate" id="desk"></div></header>
   <section class="todo" id="todo" hidden></section>
   <section class="res" id="business">
     <div class="bar"><h2 class="slam"><b>Business</b></h2><div class="pick" id="pPeriod" role="group" aria-label="Period"></div><label class="mini"><span class="sr">Brand</span><select id="pBrand"></select></label><label class="mini"><span class="sr">Broker</span><select id="pBroker"></select></label></div>
@@ -49,6 +49,6 @@
 <dialog class="yes" id="yes" aria-labelledby="yesTitle"><h2 id="yesTitle"></h2><div id="yesText"></div><div class="yes-go"><button class="btn btn-s" type="button" id="yesOk"><span></span></button><button class="link" type="button" id="yesNo">Cancel</button></div></dialog>
 <dialog class="sheet" id="sheet" aria-labelledby="sheetTitle"></dialog>
 <div class="toast" id="toast" role="status"></div>
-<script src="/brand.js?v=f0dd293"></script><script src="/base.js?v=f0dd293"></script><script src="/team.js?v=f0dd293"></script>
+<script src="/brand.js?v=f4723bb"></script><script src="/base.js?v=f4723bb"></script><script src="/fields.js?v=f4723bb"></script><script src="/team.js?v=f4723bb"></script>
 </body>
 </html>

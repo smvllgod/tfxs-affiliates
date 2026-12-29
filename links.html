@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TFXS Partners | Links</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#F4F2EF">
+<link rel="icon" type="image/svg+xml" href="/img/icon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700;800;900&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css?v=f4723bb">
+</head>
+<body class="app">
+<a class="skip" href="#main">Skip to the content</a>
+<header class="nav" id="nav">
+  <a class="nav-logo" href="/dashboard" aria-label="TFXS team, home"><img src="/img/logo.svg" alt="TFXS" width="112" height="46"><span>team</span></a>
+  <div class="nav-end">
+    <span class="tabs" id="tabs" hidden><a href="/dashboard">Home</a><a href="/reports">Reports</a><a href="/ads">Ads</a><a href="/deals" aria-current="page">Links</a><a href="/admin-settings">Settings</a></span>
+    <span class="who" id="who" hidden><i id="whoMark"></i><button type="button" id="logout">Log out</button></span>
+  </div>
+</header>
+<main id="main">
+<div id="viewSpace" hidden>
+  <header class="top team lnk"><div class="top-hi"><span id="forMark"></span><div><h1 class="slam"><b>Links for</b></h1><label class="whom"><span class="sr">Partner</span><b id="forName" aria-hidden="true"></b><select id="pFor"></select></label><p id="forSay"></p></div></div></header>
+  <section class="res" id="brokers">
+    <div class="bar"><h2 class="slam"><b>Brokers</b></h2><button class="act" type="button" id="all" hidden>Copy all the links</button></div>
+    <div id="offers"></div>
+    <p class="fine note" id="shut" hidden></p>
+    <p class="fine note">To change an amount, a link or who can share it, go to <a class="link" href="/admin-settings#deals">Settings</a>.</p>
+  </section>
+  <section class="people" id="files">
+    <div class="bar"><h2 class="slam"><b>Pictures</b></h2></div>
+    <p class="lead">Send these to a partner who needs our logo or a robot for a post.</p>
+    <ul class="pics">
+      <li><a href="/img/logo.svg" download="tfxs-logo.svg"><span><img src="/img/logo.svg" alt="" loading="lazy"></span><b>Logo</b><small>For light backgrounds, SVG</small></a></li>
+      <li><a href="/img/logo-dark.svg" download="tfxs-logo-white.svg"><span class="ink"><img src="/img/logo-dark.svg" alt="" loading="lazy"></span><b>White logo</b><small>For dark backgrounds, SVG</small></a></li>
+      <li><a href="/img/icon.svg" download="tfxs-icon.svg"><span><img src="/img/icon.svg" alt="" loading="lazy"></span><b>Icon</b><small>For a profile picture, SVG</small></a></li>
+      <li><a href="/img/ultimate.webp" download="titan-ultimate.webp"><span><img src="/img/ultimate.webp" alt="" loading="lazy"></span><b>TITAN ULTIMATE</b><small>Picture, WebP</small></a></li>
+      <li><a href="/img/sniper.webp" download="titan-sniper.webp"><span><img src="/img/sniper.webp" alt="" loading="lazy"></span><b>TITAN SNIPER</b><small>Picture, WebP</small></a></li>
+      <li><a href="/img/genesis.webp" download="titan-genesis.webp"><span><img src="/img/genesis.webp" alt="" loading="lazy"></span><b>TITAN GENESIS</b><small>Picture, WebP</small></a></li>
+    </ul>
+  </section>
+</div>
+<section class="load" id="viewLoad"><p class="px" id="loadSay">Loading<i></i><i></i><i></i></p></section>
+</main>
+<footer><img src="/img/logo-dark.svg" alt="TFXS, The Forex Skyline" width="150" height="62"><nav aria-label="Footer"><a href="/">Public page</a><a href="https://theforexskyline.com">TFXS</a><a href="https://docs.theforexskyline.com">Docs</a><a href="https://license.theforexskyline.com">Licenses</a></nav></footer>
+<div class="toast" id="toast" role="status"></div>
+<script src="/brand.js?v=f4723bb"></script><script src="/base.js?v=f4723bb"></script><script src="/fields.js?v=f4723bb"></script><script src="/links.js?v=f4723bb"></script>
+</body>
+</html>
