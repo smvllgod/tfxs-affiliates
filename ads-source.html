@@ -465,12 +465,12 @@
     <nav class="sticky top-0 z-50 w-full glass-panel border-b-0 border-white/5 py-3 sm:py-4">
       <div class="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-12 flex items-center justify-between gap-3 sm:gap-4">
         <div class="flex items-center gap-4 sm:gap-10">
-          <a href="/" class="flex items-center gap-2 group cursor-pointer no-underline">
+          <a href="/dashboard" class="flex items-center gap-2 group cursor-pointer no-underline">
             <img src="assets/logo.svg" alt="Logo" class="w-8 h-8 sm:w-10 sm:h-10 object-contain drop-shadow-[0_0_15px_rgba(220,38,38,0.5)]">
             <span class="hidden sm:inline text-lg sm:text-xl font-bold tracking-tight text-white group-hover:text-brand-500 transition-colors"><script>document.write(BRAND.name);</script><span class="opacity-50 font-light"> <script>document.write(BRAND.nameFull.replace(BRAND.name,'').trim());</script></span></span>
           </a>
           <div class="hidden md:flex items-center gap-1 bg-white/5 p-1 rounded-lg border border-white/5">
-            <a href="/" class="px-4 py-1.5 text-xs font-medium text-gray-400 hover:text-white transition rounded-md hover:bg-white/5">Dashboard</a>
+            <a href="/dashboard" class="px-4 py-1.5 text-xs font-medium text-gray-400 hover:text-white transition rounded-md hover:bg-white/5">Dashboard</a>
             <a href="/reports" class="px-4 py-1.5 text-xs font-medium text-gray-400 hover:text-white transition rounded-md hover:bg-white/5">Reports</a>
             <a href="/deals" class="px-4 py-1.5 text-xs font-medium text-gray-400 hover:text-white transition rounded-md hover:bg-white/5">Deals</a>
             <a href="/assets" class="px-4 py-1.5 text-xs font-medium text-gray-400 hover:text-white transition rounded-md hover:bg-white/5">Assets</a>
@@ -707,7 +707,7 @@ const __PARAMS = new URLSearchParams(window.location.search);
 const PUBLIC_TOKEN = __PARAMS.get("token");
 const IS_PUBLIC = !!PUBLIC_TOKEN;
 const jwt = IS_PUBLIC ? null : localStorage.getItem(JWT_KEY);
-if (!jwt && !IS_PUBLIC) { window.location.replace("/login.html"); }
+if (!jwt && !IS_PUBLIC) { window.location.replace("/login"); }
 if (IS_PUBLIC) {
   document.addEventListener("DOMContentLoaded", () => {
     document.body.classList.add("public-mode");
@@ -795,7 +795,7 @@ async function fetchDrillDown() {
   const resp = await fetch(url, { headers });
   if (!IS_PUBLIC && (resp.status === 401 || resp.status === 403)) {
     localStorage.removeItem(JWT_KEY);
-    window.location.replace("/login.html");
+    window.location.replace("/login");
     return null;
   }
   if (!resp.ok) {

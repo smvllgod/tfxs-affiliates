@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TFXS Partners | Your space</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#F4F2EF">
+<link rel="icon" type="image/svg+xml" href="/img/icon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700;800;900&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css?v=c74fd6a">
+</head>
+<body class="app">
+<a class="skip" href="#main">Skip to the content</a>
+<header class="nav" id="nav">
+  <a class="nav-logo" href="/" aria-label="TFXS partners, home"><img src="/img/logo.svg" alt="TFXS" width="112" height="46"><span>partners</span></a>
+  <div class="nav-end">
+    <span class="tabs" id="tabs" hidden><a href="#results">Results</a><a href="#clients">Clients</a><a href="#money">Money</a><a href="#account">Account</a></span>
+    <a href="https://t.me/JohnFromTfxs" target="_blank" rel="noopener" class="wide">John</a>
+    <span class="who" id="who" hidden><i id="whoMark"></i><button type="button" id="logout">Log out</button></span>
+  </div>
+</header>
+<main id="main">
+
+<section class="gate" id="viewLogin" hidden>
+  <div class="gate-stage" aria-hidden="true"><div class="fall" id="fall"></div></div>
+  <div class="gate-in">
+    <h1><span class="w"><b>Welcome</b></span><span class="w"><b>back</b></span></h1>
+    <form class="gate-form" id="fLogin" novalidate>
+      <label class="fld"><span>Email or partner code</span><input id="lId" type="text" autocomplete="username" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="you@email.com"></label>
+      <label class="fld"><span>Password</span><input id="lPass" type="password" autocomplete="current-password"></label>
+      <div class="say" role="alert" hidden></div>
+      <div class="gate-go"><button class="btn" type="submit"><span>Log in</span></button><button class="link" type="button" data-go="forgot">I forgot my password</button></div>
+      <p class="fine">New here? <a class="link" href="/#join">Become a partner</a></p>
+    </form>
+    <form class="gate-form" id="fForgot" novalidate hidden>
+      <p class="big2">Write your email. We send you a link to choose a new password.</p>
+      <label class="fld"><span>Email</span><input id="gMail" type="email" autocomplete="email" placeholder="you@email.com"></label>
+      <div class="say" role="alert" hidden></div>
+      <div class="gate-go"><button class="btn" type="submit"><span>Send the link</span></button><button class="link" type="button" data-go="login">Back</button></div>
+    </form>
+    <form class="gate-form" id="fReset" novalidate hidden>
+      <p class="big2">Choose your new password.</p>
+      <label class="fld"><span>New password <small>8 characters or more</small></span><input id="rPass" type="password" autocomplete="new-password"></label>
+      <label class="fld"><span>The same again</span><input id="rPass2" type="password" autocomplete="new-password"></label>
+      <div class="say" role="alert" hidden></div>
+      <div class="gate-go"><button class="btn" type="submit"><span>Save my password</span></button><button class="link" type="button" data-go="login">Back</button></div>
+    </form>
+  </div>
+</section>
+
+<div id="viewSpace" hidden>
+  <header class="top"><div class="top-hi"><span id="myMark"></span><div><h1 class="slam" id="hi"></h1><p id="hiSay"></p></div></div><div class="plate" id="links"></div></header>
+  <section class="todo" id="todo" hidden></section>
+  <section class="res" id="results">
+    <div class="bar"><h2 class="slam"><b>Your results</b></h2><div class="pick" id="pPeriod" role="group" aria-label="Period"></div><label class="mini" id="pBrokerBox"><span class="sr">Broker</span><select id="pBroker"></select></label></div>
+    <div class="path" id="path"></div>
+    <p class="key" id="pathKey"><span><i></i>Went further</span><span><i class="stay"></i>Still at this step</span></p>
+    <div class="over"><div><h3 id="colTitle"></h3><div class="cols" id="cols"></div></div><div><h3 id="rowTitle"></h3><ul class="rows" id="rows"></ul></div></div>
+    <details class="nums-tbl"><summary>See the numbers in a table</summary><div class="two" id="numTables"></div></details>
+  </section>
+  <section class="people" id="clients">
+    <div class="bar"><h2 class="slam"><b>Your clients</b></h2><label class="find"><span class="sr">Search a client</span><input id="q" type="search" placeholder="Name, ID or country" autocomplete="off"></label><button class="act" type="button" id="csv">Download the list</button></div>
+    <div id="list"></div>
+  </section>
+  <section class="cash" id="money"></section>
+  <section class="acct" id="account"></section>
+</div>
+<section class="load" id="viewLoad"><p class="px" id="loadSay">Loading<i></i><i></i><i></i></p></section>
+</main>
+<footer>
+  <img src="/img/logo-dark.svg" alt="TFXS, The Forex Skyline" width="150" height="62">
+  <nav aria-label="Footer"><a href="https://theforexskyline.com">TFXS</a><a href="https://docs.theforexskyline.com">Docs</a><a href="https://t.me/JohnFromTfxs">Write to John</a><a href="https://theforexskyline.com/terms">Terms</a><a href="https://theforexskyline.com/privacy">Privacy</a><a href="https://theforexskyline.com/risk">Risk disclosure</a></nav>
+  <p>Trading forex, gold, CFDs and crypto carries a high level of risk and may not suit every investor. You can lose the money you deposit. Past results do not guarantee future results. TFXS provides software and does not hold client funds or give personal investment advice.</p>
+  <p>© The Forex Skyline</p>
+</footer>
+<dialog class="yes" id="yes" aria-labelledby="yesTitle"><h2 id="yesTitle"></h2><div id="yesText"></div><div class="yes-go"><button class="btn btn-s" type="button" id="yesOk"><span></span></button><button class="link" type="button" id="yesNo">Cancel</button></div></dialog>
+<dialog class="sheet" id="grid" aria-labelledby="gridTitle"></dialog>
+<dialog class="sheet paper" id="paper" aria-labelledby="paperTitle"></dialog>
+<div class="toast" id="toast" role="status"></div>
+<script src="/brand.js?v=c74fd6a"></script><script src="/base.js?v=c74fd6a"></script><script src="/app.js?v=c74fd6a"></script>
+</body>
+</html>

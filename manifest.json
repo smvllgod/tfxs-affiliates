@@ -2,7 +2,7 @@
   "name": "TFXS Affiliates Elite Dashboard",
   "short_name": "TFXS Affiliates",
   "description": "TFXS Affiliate Marketing Platform — Track commissions, deals, and payouts.",
-  "start_url": "/",
+  "start_url": "/space",
   "display": "standalone",
   "background_color": "#0A0A0A",
   "theme_color": "#DC2626",

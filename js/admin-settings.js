@@ -7,7 +7,7 @@ const _LS_A = (k) => window.BRAND ? BRAND._lsKey(k) : `tfxs_${k}`;
 
 // ── Guard ─────────────────────────────────────────────
 if (localStorage.getItem(_LS_A("is_admin")) !== "true") {
-  window.location.replace("/");
+  window.location.replace("/space");
 }
 
 const API = (window.PLATFORM_API || window.TFXS_API)?.API_BASE || (window.BRAND && BRAND.urls.api) || "";  // No hardcoded fallback — BRAND.urls.api is the source of truth
@@ -102,7 +102,7 @@ async function api(path, opts = {}) {
       localStorage.removeItem(_LS_A("jwt"));
       localStorage.removeItem(_LS_A("is_admin"));
       toast("Session expired. Please log in again.", "warn");
-      setTimeout(() => { window.location.href = "/login.html"; }, 1500);
+      setTimeout(() => { window.location.href = "/login"; }, 1500);
       throw new Error("Session expired");
     }
     if (!res.ok) throw new Error(json?.error || `HTTP ${res.status}`);
