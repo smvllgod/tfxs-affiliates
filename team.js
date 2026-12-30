@@ -33,7 +33,7 @@ async function load() {
   });
   S = { ...x, of, all: people(x.events), who: new Map(x.partners.map(p => [p.afp, p])) }; return d;
 }
-const draw = () => { head(); todo(); business(); team(); pays(); clients(); };
+const draw = () => { head(); todo(); goal(); business(); team(); pays(); clients(); };
 const again = async () => { const d = await load(); if (d.ok) draw(); else toast(d.error); };
 /* one write, then the page is read again from the server */
 const write = async (p, method, body, done) => { const d = await api(p, { method, body }); if (!d.ok) { toast(d.error); return false; } toast(done); await again(); return true; };
@@ -58,6 +58,19 @@ function todo() {
   if (w.length) L.push([`${many(w.length, "payment")} to send`, money(sum(w, p => n(p.amount))), "See", () => $("#payments").scrollIntoView({ behavior: CALM ? "auto" : "smooth" })]);
   el.hidden = !L.length; if (!L.length) return;
   el.innerHTML = `<h2>Waiting for you</h2><ol>${L.map((x, i) => `<li><i aria-hidden="true"></i><p><b>${esc(x[0])}</b><span>${esc(x[1])}</span></p><button type="button" class="link" data-i="${i}">${x[2]}</button></li>`).join("")}</ol>`; $$("[data-i]", el).forEach(b => b.onclick = L[b.dataset.i][3]);
+}
+
+/* ───────── the goal of the year: both brands, filled by the same revenue lines as the rest. The plan is written here, month by month ───────── */
+const GOAL = { year: 2027, plan: [4, 7, 11, 15, 19, 23, 27, 31, 35, 38, 40, 50].map(k => k * 1e3) };
+function goal() {
+  const { year: Y, plan } = GOAL, total = sum(plan, x => x), now = Date.now(), at0 = i => Date.UTC(Y, i), got = plan.map((_, i) => sum(S.events.filter(e => e.event_type === "commission" && inside(e.t, at0(i), at0(i + 1))), e => e.commission_amount)), sofar = sum(got, x => x), m = now < at0(0) ? -1 : now >= at0(12) ? 12 : new Date(now).getUTCMonth();
+  const due = m < 0 ? 0 : m > 11 ? total : cents(sum(plan.slice(0, m), x => x) + Math.round(plan[m] * (now - at0(m)) / (at0(m + 1) - at0(m)))), gap = cents(sofar - due), paid = S.all.filter(p => p.earn > 0), each = paid.length ? sum(paid, p => p.earn) / paid.length : 0, name = i => fmt(at0(i), { month: "long" }), need = v => each ? `, about ${many(Math.ceil(v / each), "qualified client")}` : "";
+  const left = m >= 0 && m < 12 ? cents(plan[m] - got[m]) : 0, round = v => money(Math.round(v)), pace = m < 0 || !due ? "" : sofar >= total ? "The goal is reached." : m > 11 ? `The year closed ${round(total - sofar)} under the goal.` : `The plan had ${round(due)} by today. You are ${Math.abs(gap) < 1 ? "right on it" : `${round(Math.abs(gap))} ${gap < 0 ? "behind" : "ahead"}`}.`;
+  const next = m < 0 ? `It starts on 1 January. The first month aims at ${money(plan[0])}${need(plan[0])}.` : m > 11 ? "" : left > 0 ? `${name(m)} still needs ${round(left)}${need(left)}.` : `${name(m)} did its part: ${money(got[m])} for ${money(plan[m])}.`, max = Math.max(...plan, ...got), k = v => (Math.round(v / 100) / 10) + "K";
+  $("#goal").innerHTML = `<div class="aim-top"><div><h2 class="slam" id="aimT"><b>${Y} goal</b></h2><p class="huge">${round(sofar)}</p><p class="aim-of">of ${money(total)}, both brands</p></div><div class="aim-say">${pace ? `<p>${pace}</p>` : ""}${next ? `<p>${next}</p>` : ""}</div></div>
+  <div class="aim-bar" role="img" aria-label="${Math.floor(sofar / total * 100)}% of the goal"><i style="--v:${Math.min(1, Math.max(0, sofar / total))}"></i>${m >= 0 && m < 12 ? `<u style="--v:${due / total}"></u>` : ""}</div>
+  <ol class="aim-year">${plan.map((p, i) => `<li${i === m ? ' class="now12" aria-current="date"' : ""}><span class="sr">${name(i)}: ${money(got[i])} for a goal of ${money(p)}</span><div class="twr" aria-hidden="true" style="--p:${p / max};--v:${Math.max(0, got[i]) / max}">${got[i] > 0 ? `<b>${k(got[i])}</b>` : ""}<i></i><em></em></div><p aria-hidden="true">${fmt(at0(i), { month: "short" })}<small>$${k(p)}</small></p></li>`).join("")}</ol>
+  <p class="aim-key" aria-hidden="true"><span><i></i>Earned</span><span><i class="stay"></i>Planned</span>${m >= 0 && m < 12 ? `<span><i class="line"></i>The plan today</span>` : ""}</p>`; watch($("#goal"));
 }
 
 /* ───────── business ───────── */
