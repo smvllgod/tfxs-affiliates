@@ -61,7 +61,7 @@ function todo() {
 }
 
 /* ───────── the goal of the year: both brands, filled by the same revenue lines as the rest. The plan is written here, month by month ───────── */
-const GOAL = { year: 2027, plan: [4, 7, 11, 15, 19, 23, 27, 31, 35, 38, 40, 50].map(k => k * 1e3) };
+const GOAL = { year: 2027, plan: [4, 5, 11, 15, 19, 23, 28, 32, 35, 38, 40, 50].map(k => k * 1e3) };
 function goal() {
   const { year: Y, plan } = GOAL, total = sum(plan, x => x), now = Date.now(), at0 = i => Date.UTC(Y, i), got = plan.map((_, i) => sum(S.events.filter(e => e.event_type === "commission" && inside(e.t, at0(i), at0(i + 1))), e => e.commission_amount)), sofar = sum(got, x => x), m = now < at0(0) ? -1 : now >= at0(12) ? 12 : new Date(now).getUTCMonth();
   const due = m < 0 ? 0 : m > 11 ? total : cents(sum(plan.slice(0, m), x => x) + Math.round(plan[m] * (now - at0(m)) / (at0(m + 1) - at0(m)))), gap = cents(sofar - due), paid = S.all.filter(p => p.earn > 0), each = paid.length ? sum(paid, p => p.earn) / paid.length : 0, name = i => fmt(at0(i), { month: "long" }), need = v => each ? `, about ${many(Math.ceil(v / each), "qualified client")}` : "";
